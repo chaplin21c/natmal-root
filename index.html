@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9f5f1">
+<title>낱말의 뿌리 · 하루 15분</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+:root{
+  --green:#0fa58b; --green-d:#0b7f6b; --mint:#e9f5f1; --mint2:#d4eee6;
+  --coral:#ff7a5c; --coral-l:#fff0ec; --ink:#1d2830; --ink2:#3d4a50; --gray:#6c7c82;
+  --line:#e3ebe8; --bg:#f7faf9; --card:#fff; --r:18px;
+  --shadow:0 1px 2px rgba(29,40,48,.04),0 8px 24px rgba(29,40,48,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;word-break:keep-all;line-height:1.6}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+.hj{font-family:"Noto Serif KR",serif}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:18px 0 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 75%,rgba(247,250,249,0));z-index:5}
+.top .back{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;box-shadow:var(--shadow);font-size:18px}
+.top .tt{font-weight:700;font-size:15px;flex:1}
+.top .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--gray)}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:99px;background:var(--green);color:#fff}
+.pill.c{background:var(--coral)}
+.muted{color:var(--gray)}
+.sm{font-size:13px}
+/* ---------- home ---------- */
+.hero{position:relative;margin:6px -18px 0;padding:26px 22px 0;background:var(--mint);border-radius:0 0 28px 28px;overflow:hidden}
+.hero h1{margin:10px 0 2px;font-size:30px;letter-spacing:-.02em;line-height:1.2}
+.hero h1 b{color:var(--green)}
+.hero .sub{font-size:13px;color:var(--ink2)}
+.hero svg{position:absolute;right:8px;top:14px;opacity:.95}
+.today{margin:22px 0 0;background:#fff;border-radius:22px 22px 0 0;padding:20px 20px 22px;box-shadow:0 -6px 24px rgba(15,165,139,.08)}
+.today .k{font-size:12px;font-weight:800;color:var(--coral);letter-spacing:.06em}
+.today .d{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}
+.today .d .n{font-size:40px;font-weight:900;color:var(--green);letter-spacing:-.03em;line-height:1}
+.today .d .lb{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.chip{font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--mint);color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:15px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.g{background:var(--green)}
+.btn.o{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.c{background:var(--coral)}
+.row{display:flex;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#fff;border-radius:16px;padding:14px 12px;box-shadow:var(--shadow)}
+.stat .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stat .v small{font-size:12px;color:var(--gray);font-weight:600}
+.stat .l{font-size:12px;color:var(--gray)}
+h2.sec{font-size:13px;letter-spacing:.1em;color:var(--green);margin:26px 0 4px;font-weight:800}
+h3.sec{font-size:20px;margin:0 0 12px}
+.cal{display:flex;flex-direction:column;gap:8px}
+.wk{background:#fff;border-radius:16px;padding:12px 12px 12px 14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px}
+.wk .wn{width:66px;flex:none}
+.wk .wn b{display:block;font-size:20px;color:var(--green);line-height:1}
+.wk .wn span{font-size:10.5px;color:var(--gray);line-height:1.3;display:block;margin-top:3px}
+.wk .ds{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;flex:1}
+.dc{aspect-ratio:1;border-radius:12px;background:var(--mint);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--ink2);position:relative}
+.dc.we{background:var(--coral-l);color:var(--coral);font-size:11px}
+.dc.read{background:var(--mint2)}
+.dc.done{background:var(--green);color:#fff}
+.dc.we.done{background:var(--coral);color:#fff}
+.dc.now{box-shadow:0 0 0 2px var(--coral)}
+.dc .sc{font-size:9px;font-weight:600;opacity:.85}
+.tip{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--coral);background:#fff;border-radius:0 12px 12px 0;font-size:13px;color:var(--ink2)}
+/* ---------- nav ---------- */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;padding:6px;background:rgba(29,40,48,.92);backdrop-filter:blur(10px);border-radius:20px;z-index:20;box-shadow:0 10px 30px rgba(29,40,48,.25)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 16px;border-radius:14px;color:#b8c6c2;text-decoration:none;font-size:11px;font-weight:600;white-space:nowrap}
+.nav a.on{background:rgba(255,255,255,.1);color:#fff}
+.nav a i{font-style:normal;font-size:17px;line-height:1.2}
+.nav .badge{position:absolute;margin:-4px 0 0 22px;background:var(--coral);color:#fff;font-size:9px;padding:0 5px;border-radius:9px}
+/* ---------- day ---------- */
+.dhead{padding:6px 0 10px}
+.dhead .no{font-size:44px;font-weight:900;color:var(--green);letter-spacing:-.03em;line-height:1}
+.dhead .lbl{font-weight:700;margin-top:6px}
+.dhead .chp{font-size:13px;color:var(--gray)}
+.seg{display:flex;background:#eaf0ee;border-radius:14px;padding:4px;margin:10px 0 14px}
+.seg button{flex:1;padding:10px;border-radius:11px;font-weight:700;font-size:14px;color:var(--gray)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip button{flex:none;padding:6px 12px;border-radius:99px;font-size:13px;font-weight:600;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.strip button.on{background:var(--ink);color:#fff;box-shadow:none}
+.strip button.seen{color:var(--green)}
+.group{background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.group b{font-size:15px}
+.group p{margin:6px 0 0;font-size:13px;color:#cfd9d6}
+.wcard{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:22px 20px 18px;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wcard .hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.wcard .wd{font-size:34px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.wcard .wh{font-size:24px;color:var(--green)}
+.wcard .tags{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.en{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--green);border:1.5px solid var(--green);border-radius:99px;padding:2px 10px}
+.su{font-size:11px;font-weight:800;color:#fff;background:var(--coral);border-radius:99px;padding:3px 10px}
+.formula{display:flex;align-items:center;flex-wrap:wrap;gap:6px;background:var(--mint);border-radius:14px;padding:12px}
+.fk{display:flex;align-items:baseline;gap:5px;background:#fff;border-radius:10px;padding:4px 10px}
+.fk .hj{font-size:22px;color:var(--green)}
+.fk span{font-size:12px;color:var(--ink2)}
+.op{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.gl{font-weight:700;border-bottom:2px solid var(--green);padding:0 2px;font-size:14px}
+.def{font-size:16.5px;font-weight:700;margin:16px 0 4px;line-height:1.55}
+.use{font-size:14px;color:var(--ink2)}
+.ex{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.ex div{font-size:14.5px;line-height:1.6}
+.ex .tg{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 9px;margin-right:6px;vertical-align:1px}
+.ex .tg.t{color:var(--green);border:1.5px solid var(--green)}
+.ex .tg.s{color:#fff;background:var(--coral)}
+.ex mark{background:none;color:var(--green);font-weight:800}
+.garugi{margin-top:14px;background:var(--coral-l);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
+.garugi b{color:var(--coral);margin-right:6px}
+.rel{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--ink2)}
+.rel em{font-style:normal;color:var(--green);font-weight:800;margin-right:3px}
+.roots{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;font-size:13.5px}
+.roots .rb{font-size:11px;font-weight:800;background:var(--green);color:#fff;border-radius:99px;padding:3px 10px}
+.roots .hj{color:var(--green);font-size:17px;margin-right:4px}
+.pager{display:flex;gap:10px;margin-top:14px}
+.pager .btn{flex:1}
+/* ---------- quiz ---------- */
+.qbar{height:6px;background:#e4ece9;border-radius:6px;overflow:hidden;margin:4px 0 14px}
+.qbar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .35s}
+.qcard{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:22px 20px;animation:rise .3s ease}
+.qsec{font-size:12px;font-weight:800;color:var(--coral);letter-spacing:.04em}
+.qdesc{font-size:12.5px;color:var(--gray);margin:2px 0 14px}
+.qbody{font-size:17px;line-height:1.65;font-weight:600}
+.qbody .w{font-size:24px;font-weight:900}
+.qbody .hj{color:var(--green)}
+.blank{display:inline-block;min-width:64px;border-bottom:2px solid var(--ink);text-align:center;color:var(--green);font-weight:800}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.opts.two{flex-direction:row}
+.opts.two .opt{justify-content:center;font-size:18px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:14px 16px;border-radius:14px;background:#f3f7f6;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 1.5px transparent;transition:.15s}
+.opt .n{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--green)}
+.opt.ok{background:#e3f6f1;box-shadow:inset 0 0 0 2px var(--green)}
+.opt.no{background:var(--coral-l);box-shadow:inset 0 0 0 2px var(--coral)}
+.opt:disabled{cursor:default;color:inherit;opacity:1}
+.ox{display:flex;gap:10px;margin-top:18px}
+.ox .opt{flex:1;justify-content:center;font-size:28px;font-weight:900;padding:18px}
+.inp{display:flex;gap:8px;margin-top:16px}
+.inp input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:18px;font-weight:700;outline:none;background:#fbfdfc}
+.inp input:focus{border-color:var(--green)}
+.inp .btn{width:auto;padding:0 20px}
+.hint{display:inline-flex;gap:6px;margin-top:10px;font-size:13px;color:var(--gray)}
+.hint b{letter-spacing:.3em;color:var(--ink);font-size:16px}
+.fb{margin-top:16px;border-radius:14px;padding:12px 14px;font-size:14.5px;animation:rise .25s ease}
+.fb.ok{background:#e3f6f1;color:var(--green-d)}
+.fb.no{background:var(--coral-l);color:#b84a31}
+.fb b{font-size:16px}
+.fb .lk{display:inline-block;margin-top:6px;font-weight:700;text-decoration:underline;color:inherit}
+.result{text-align:center;padding:24px 10px}
+.ring{width:150px;height:150px;margin:0 auto 12px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900}
+.ring b small{font-size:14px;color:var(--gray);font-weight:600;display:block;margin-top:-30px}
+.wrongs{text-align:left;margin:18px 0;display:flex;flex-direction:column;gap:8px}
+.wrongs div{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);font-size:14px}
+.wrongs b{color:var(--coral)}
+/* ---------- list / search ---------- */
+.search{position:relative;margin:6px 0 14px}
+.search input{width:100%;padding:15px 16px 15px 44px;border-radius:16px;border:0;background:#fff;box-shadow:var(--shadow);font-size:16px;outline:none}
+.search span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--gray)}
+.li{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:8px;width:100%;text-align:left}
+.li .a{font-weight:800;font-size:16px;min-width:64px}
+.li .a .hj{display:block;font-size:12px;color:var(--green);font-weight:500}
+.li .b{flex:1;font-size:13px;color:var(--ink2);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.li .c{font-size:11px;color:var(--gray);flex:none}
+.empty{text-align:center;padding:50px 20px;color:var(--gray)}
+.empty .e{font-size:44px}
+/* ---------- sheet ---------- */
+.sheet{position:fixed;inset:0;background:rgba(29,40,48,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet .in{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet .grab{width:42px;height:5px;border-radius:5px;background:#cdd8d4;margin:0 auto 12px}
+.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.field label{font-size:13px;font-weight:700}
+.field input,.field textarea{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:inherit;font-size:15px;outline:none;background:#fff}
+.field textarea{min-height:90px;font-size:12px;font-family:ui-monospace,monospace}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;z-index:60;animation:rise .2s}
+.welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 4px}
+.welcome h1{font-size:38px;line-height:1.15;margin:14px 0 8px;letter-spacing:-.03em}
+.welcome h1 b{color:var(--green)}
+.welcome p{color:var(--ink2);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 26px}
+.steps div{background:#fff;border-radius:14px;padding:12px;box-shadow:var(--shadow);font-size:12px;color:var(--gray)}
+.steps b{display:block;font-size:22px;color:var(--coral)}
+.steps strong{display:block;color:var(--ink);font-size:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="data.js"></script>
+<script>
+/* =========================================================
+   낱말의 뿌리 · 하루 15분 학습 웹앱
+   - 데이터: data.js (window.BOOK)
+   - 진도: 학생 기기의 브라우저(localStorage)에 저장
+   ========================================================= */
+const B = window.BOOK;
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const KEY = 'nalmal-root-v1';
+const CIRC = '①②③④⑤⑥⑦⑧⑨';
+
+/* ---------- 저장소 ---------- */
+let S = load();
+function load(){
+  try{ return Object.assign({name:'',read:{},quiz:{},weekend:{},wrong:{},days:[]}, JSON.parse(localStorage.getItem(KEY)||'{}')); }
+  catch(e){ return {name:'',read:{},quiz:{},weekend:{},wrong:{},days:[]}; }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function todayStr(d=new Date()){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function markStudy(){ const t=todayStr(); if(!S.days.includes(t)){ S.days.push(t); save(); } }
+function streak(){
+  const set=new Set(S.days); let n=0; const d=new Date();
+  if(!set.has(todayStr(d))) d.setDate(d.getDate()-1);
+  while(set.has(todayStr(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+
+/* ---------- 색인 ---------- */
+const WORDS = []; const WMAP = {};
+B.days.forEach(d => d.words.forEach((w,i) => { const o={...w,day:d.day,idx:i}; WORDS.push(o); if(!WMAP[w.w]) WMAP[w.w]=o; }));
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2,'0');
+const norm = s => String(s||'').replace(/[\s·.,]/g,'');
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const initials = w => [...w].filter(c=>c>='가'&&c<='힣').map(c=>CHO[Math.floor((c.charCodeAt(0)-0xAC00)/588)]).join(' ');
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+function toast(t){ const el=document.createElement('div'); el.className='toast'; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),1800); }
+
+function nextDay(){ for(const d of B.days) if(!S.quiz[d.day]) return d.day; return 60; }
+function weekOf(day){ return Math.ceil(day/5); }
+const learned = () => Object.keys(S.quiz).length*10;
+
+/* ---------- 라우터 ---------- */
+window.addEventListener('hashchange', route);
+function go(h){ location.hash=h; }
+function route(){
+  window.scrollTo(0,0);
+  if(!S.name && !S.skipName){ return welcome(); }
+  const h = location.hash.replace(/^#\/?/,'').split('/');
+  if(h[0]==='day') return dayView(+h[1], h[2]||'read');
+  if(h[0]==='week') return weekendView(+h[1]);
+  if(h[0]==='notes') return notesView();
+  if(h[0]==='search') return searchView();
+  return home();
+}
+function nav(on){
+  const n=Object.keys(S.wrong).length;
+  return `<nav class="nav">
+    <a href="#/" class="${on==='home'?'on':''}"><i>⌂</i>오늘</a>
+    <a href="#/search" class="${on==='search'?'on':''}"><i>⌕</i>찾아보기</a>
+    <a href="#/notes" class="${on==='notes'?'on':''}"><i>✎</i>오답 노트${n?`<span class="badge">${n}</span>`:''}</a>
+  </nav>`;
+}
+const sprout = (w=110) => `<svg width="${w}" height="${w*0.9}" viewBox="0 0 120 108"><path d="M60 104V46" stroke="#0fa58b" stroke-width="4" stroke-linecap="round"/><path d="M58 48C40 30 18 34 8 40c14 14 36 18 50 8z" fill="#0fa58b"/><path d="M62 46C74 24 98 18 114 22c-6 18-30 30-52 24z" fill="#ff7a5c"/></svg>`;
+
+/* ---------- 첫 화면 ---------- */
+function welcome(){
+  app.innerHTML = `<div class="welcome">
+    <div>${sprout(90)}</div>
+    <span class="pill">600 CONCEPT WORDS</span>
+    <h1>공부가 쉬워지는<br><b>낱말의 뿌리</b></h1>
+    <p>한자로 풀고 영어로 잇는 교과서·수능 개념어 600.<br>하루 15분, 낱말 열 개씩 12주 동안 만납니다.</p>
+    <div class="steps"><div><b>10분</b><strong>읽기</strong>글자 셈으로 풀기</div><div><b>5분</b><strong>바로 풀기</strong>OX·고르기·쓰기</div><div><b>주말</b><strong>섞어서 다시</strong>한 주 50낱말</div></div>
+    <div class="field"><label>이름(또는 학번)을 적어 주세요</label><input id="nm" maxlength="20" placeholder="예: 30415 김휘문"></div>
+    <button class="btn g" id="st">시작하기</button>
+    <p class="sm muted" style="text-align:center;margin-top:14px">학습 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+  </div>`;
+  $('#st').onclick = () => { S.name=$('#nm').value.trim(); if(!S.name) S.skipName=true; save(); route(); };
+}
+
+/* ---------- 홈 ---------- */
+function home(){
+  const nd = nextDay(), D = B.days[nd-1], wk = B.weeks[weekOf(nd)-1];
+  const allDone = Object.keys(S.quiz).length>=60;
+  let cal='';
+  B.weeks.forEach(w=>{
+    let cells='';
+    for(let k=1;k<=5;k++){
+      const d=(w.no-1)*5+k, q=S.quiz[d];
+      cells+=`<button class="dc ${q?'done':S.read[d]?'read':''} ${d===nd&&!allDone?'now':''}" onclick="go('#/day/${d}')">${pad(d)}${q?`<span class="sc">${q.score}/${q.total}</span>`:''}</button>`;
+    }
+    const we=S.weekend[w.no];
+    cells+=`<button class="dc we ${we?'done':''}" onclick="go('#/week/${w.no}')">주말${we?`<span class="sc">${we.score}/${we.total}</span>`:''}</button>`;
+    cal+=`<div class="wk"><div class="wn"><b>${pad(w.no)}</b><span>${esc(w.title)}</span></div><div class="ds">${cells}</div></div>`;
+  });
+  app.innerHTML = `
+  <div class="hero">
+    ${sprout(96)}
+    <span class="pill">하루 15분 · 낱말 열 개</span>
+    <h1>${S.name?esc(S.name)+'님,':'오늘도'}<br><b>낱말의 뿌리</b></h1>
+    <div class="sub">${esc(wk.title)} · ${weekOf(nd)}주차</div>
+    <div class="today">
+      <div class="k">${allDone?'모두 마쳤어요 🌱':'오늘 할 일'}</div>
+      <div class="d"><span class="n">DAY ${pad(nd)}</span><span class="lb">${esc(D.label)}</span></div>
+      <div class="muted sm">${esc(D.chNo)} ${esc(D.ch)}</div>
+      <div class="chips">${D.words.map(w=>`<span class="chip">${esc(w.w)}</span>`).join('')}</div>
+      <div class="row">
+        <button class="btn o" onclick="go('#/day/${nd}/read')">읽기 10분</button>
+        <button class="btn g" onclick="go('#/day/${nd}/quiz')">바로 풀기 →</button>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">${learned()}<small>/600</small></div><div class="l">익힌 낱말</div></div>
+    <div class="stat"><div class="v">${streak()}<small>일</small></div><div class="l">연속 학습</div></div>
+    <div class="stat"><div class="v">${Object.keys(S.wrong).length}<small>개</small></div><div class="l">오답 노트</div></div>
+  </div>
+  <h2 class="sec">12 WEEKS · 60 DAYS</h2>
+  <h3 class="sec">12주 학습 달력</h3>
+  <div class="cal">${cal}</div>
+  <div class="tip"><b>밀렸을 때</b> 이틀치를 한꺼번에 하지 말고, 밀린 날의 ‘바로 풀기’만 먼저 풀어 보세요. 틀린 낱말만 골라 읽으면 15분 안에 따라잡을 수 있습니다.</div>
+  <div style="text-align:center;margin:22px 0 8px"><button class="sm muted" onclick="settings()">⚙ 내 기록 관리</button></div>
+  ${nav('home')}`;
+}
+
+/* ---------- 낱말 카드 ---------- */
+const REL = {'↔':'반대','≒':'비슷','→':'이어짐'};
+function card(w){
+  return `<article class="wcard">
+    <div class="hd"><span class="wd">${esc(w.w)}</span><span class="wh hj">${esc(w.h)}</span></div>
+    <div class="tags"><span class="en">${esc(w.en)}</span>${w.s?'<span class="su">★ 수능</span>':''}</div>
+    <div class="formula">${w.f.map(([h,m],i)=>`${i?'<span class="op">+</span>':''}<span class="fk"><span class="hj">${esc(h)}</span><span>${esc(m)}</span></span>`).join('')}<span class="op">=</span><span class="gl">${esc(w.g)}</span></div>
+    <div class="def">${esc(w.d)}</div>
+    <div class="use">${esc(w.u)}</div>
+    <div class="ex">${w.ex.map(e=>`<div><span class="tg ${e.k==='s'?'s':'t'}">${esc(e.t)}</span>${e.p.map(([t,h])=>h?`<mark>${esc(t)}</mark>`:esc(t)).join('')}</div>`).join('')}</div>
+    ${w.ga?`<div class="garugi"><b>가르기</b>${esc(w.ga)}</div>`:''}
+    ${w.r.length?`<div class="rel">${w.r.map(([s,t])=>`<span><em title="${REL[s]||''}">${esc(s)}</em>${esc(t)}</span>`).join('')}</div>`:''}
+    ${w.rt.length?`<div class="roots"><span class="rb">뿌리 잇기</span>${w.rt.map(([h,t])=>`<span><span class="hj">${esc(h)}</span>${esc(t)}</span>`).join('')}</div>`:''}
+  </article>`;
+}
+function openWord(word){
+  const w=WMAP[word]; if(!w) return;
+  const el=document.createElement('div'); el.className='sheet';
+  el.innerHTML=`<div class="in"><div class="grab"></div><div class="muted sm" style="margin:0 4px 8px">DAY ${pad(w.day)}</div>${card(w)}<div style="margin-top:12px"><button class="btn o" id="cl">닫기</button></div></div>`;
+  el.onclick=e=>{ if(e.target===el||e.target.id==='cl') el.remove(); };
+  document.body.appendChild(el);
+}
+window.openWord=openWord;
+
+/* ---------- DAY 화면 ---------- */
+let readIdx = 0;
+function dayView(n, tab){
+  const D=B.days[n-1]; if(!D) return go('#/');
+  const wk=B.weeks[weekOf(n)-1];
+  app.innerHTML = `
+  <div class="top"><button class="back" onclick="go('#/')">←</button><div class="tt">${wk.no}주차 · ${esc(wk.title)}</div></div>
+  <div class="dhead"><div class="no">DAY ${pad(n)}</div><div class="lbl">${esc(D.label)} <span class="muted sm">${esc(D.part)}</span></div><div class="chp">${esc(D.chNo)} ${esc(D.ch)}</div></div>
+  ${n%5===1 && wk.intro ? `<div class="tip" style="margin:4px 0 6px">${esc(wk.intro)}</div>`:''}
+  <div class="seg"><button class="${tab==='read'?'on':''}" onclick="go('#/day/${n}/read')">① 읽기 10분</button><button class="${tab==='quiz'?'on':''}" onclick="go('#/day/${n}/quiz')">② 바로 풀기 5분</button></div>
+  <div id="pane"></div>${nav('')}`;
+  if(tab==='quiz') startDayQuiz(n); else { readIdx=0; renderRead(n); }
+}
+function renderRead(n){
+  const D=B.days[n-1], w=D.words[readIdx];
+  S._seen = S._seen||{}; (S._seen[n]=S._seen[n]||{})[readIdx]=1;
+  const grp = D.groups.find(g=>g.at===readIdx);
+  const last = readIdx===D.words.length-1;
+  $('#pane').innerHTML = `
+    <div class="strip">${D.words.map((x,i)=>`<button class="${i===readIdx?'on':S._seen[n][i]?'seen':''}" onclick="readTo(${n},${i})">${esc(x.w)}</button>`).join('')}</div>
+    ${grp?`<div class="group"><b>${esc(grp.t)}</b>${grp.c?' <span class="sm" style="opacity:.7">이어서</span>':''}${grp.i?`<p>${esc(grp.i)}</p>`:''}</div>`:''}
+    ${card(w)}
+    <div class="pager">
+      <button class="btn o" ${readIdx===0?'disabled style="opacity:.4"':''} onclick="readTo(${n},${readIdx-1})">← 이전</button>
+      ${last?`<button class="btn g" onclick="finishRead(${n})">다 읽었어요 · 풀기 →</button>`:`<button class="btn" onclick="readTo(${n},${readIdx+1})">다음 낱말 →</button>`}
+    </div>
+    <p class="sm muted" style="text-align:center">${readIdx+1} / ${D.words.length}</p>`;
+  save();
+}
+window.readTo=(n,i)=>{ readIdx=i; renderRead(n); window.scrollTo({top:0,behavior:'smooth'}); };
+window.finishRead=n=>{ S.read[n]=1; markStudy(); save(); go('#/day/'+n+'/quiz'); };
+
+/* ---------- 문항 정규화 ---------- */
+// 책의 바로 풀기 문항을 화면에서 풀 수 있는 형태로 바꿉니다.
+function buildDayQuestions(n){
+  const D=B.days[n-1], qs=[];
+  D.quiz.forEach((sec,si)=>sec.items.forEach((it,ii)=>{
+    const q={day:n,si,ii,title:sec.title,desc:sec.desc};
+    const T=sec.title;
+    if(T.startsWith('맞으면')) Object.assign(q,{type:'ox',html:`<span class="w">${esc(it.word)}</span><br><span class="muted">—</span> ${esc(it.meaning)}`,answer:it.answer,word:it.word});
+    else if(T.startsWith('알맞은')){
+      const s=esc(it.sentence).replace(/\(\s*.+?\s*\/\s*.+?\s*\)/,'<span class="blank">?</span>');
+      Object.assign(q,{type:'choice',two:true,html:s,options:it.options,answerIdx:it.options.indexOf(it.answer),word:it.answer});
+    }
+    else if(T.startsWith('관계')) Object.assign(q,{type:'text',html:`<span class="w">${esc(it.a)}</span> : <span class="w">${esc(it.b)}</span><br>= <span class="w">${esc(it.c)}</span> : <span class="blank">?</span>${it.ref?` <span class="sm muted">(${esc(it.ref)})</span>`:''}`,initials:it.initials,answer:it.answer,word:it.answer});
+    else if(T.startsWith('글자')) Object.assign(q,{type:'text',html:`<div class="formula" style="font-weight:500">${it.formula.map(([h,m],i)=>`${i?'<span class="op">+</span>':''}<span class="fk"><span class="hj">${esc(h)}</span><span>${esc(m)}</span></span>`).join('')}<span class="op">=</span><span class="gl">${esc(it.gloss)}</span></div>`,initials:it.initials,answer:it.answer,word:it.answer});
+    else if(T.startsWith('같은 소리')){
+      const m=String(it.answer).match(/([①②③④])\s*\(?([^)]*)\)?/);
+      Object.assign(q,{type:'choice',html:`<span class="w">${esc(it.words)}</span> ${esc(it.question)}`,options:it.options,answerIdx:CIRC.indexOf(m[1]),extra:m[2]?`함께 든 글자는 <span class="hj" style="font-size:18px">${esc(m[2])}</span>`:''});
+    }
+    else if(T.startsWith('뿌리로')){
+      Object.assign(q,{type:'choice',html:`<span class="w">${esc(it.word)}</span> <span class="hj">${esc(it.hanja)}</span><div class="sm muted" style="font-weight:500;margin-top:4px">${esc(it.hint)}${it.from?` · ${esc(it.from)}`:''}</div>`,options:it.options,answerIdx:CIRC.indexOf(String(it.answer).trim()[0])});
+    }
+    else if(T.startsWith('되짚기')) Object.assign(q,{type:'text',html:`<span class="pill c" style="font-size:11px">${esc(it.ref)}</span><br>${esc(it.meaning)}`,initials:it.initials,answer:it.answer,word:it.answer});
+    else return;
+    qs.push(q);
+  }));
+  return qs;
+}
+
+/* ---------- 퀴즈 엔진 ---------- */
+let Q=null;
+function runQuiz(list, opts){
+  Q={list, i:0, score:0, wrong:[], opts, answered:false};
+  renderQ();
+}
+function renderQ(){
+  const q=Q.list[Q.i], pane=$('#pane'); Q.answered=false;
+  const pct=Math.round(Q.i/Q.list.length*100);
+  let ui='';
+  if(q.type==='ox') ui=`<div class="ox"><button class="opt" data-v="O">O</button><button class="opt" data-v="X">X</button></div>`;
+  if(q.type==='choice') ui=`<div class="opts ${q.two?'two':''}">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${q.two?'':`<span class="n">${i+1}</span>`}${esc(o)}</button>`).join('')}</div>`;
+  if(q.type==='text') ui=`${q.initials?`<div class="hint">첫소리 <b>${esc(q.initials)}</b></div>`:''}<form class="inp" onsubmit="return false"><input id="ans" autocomplete="off" placeholder="낱말을 쓰세요"><button class="btn g" id="sub">확인</button></form>`;
+  pane.innerHTML = `
+    <div class="qbar"><i style="width:${pct}%"></i></div>
+    <div class="qcard">
+      <div class="qsec">${esc(q.title)} <span class="muted" style="float:right;font-weight:600">${Q.i+1} / ${Q.list.length}</span></div>
+      <div class="qdesc">${esc(q.desc||'')}</div>
+      <div class="qbody">${q.html}</div>
+      ${ui}<div id="fb"></div>
+    </div>`;
+  pane.querySelectorAll('.ox .opt').forEach(b=>b.onclick=()=>judge(b.dataset.v===q.answer, b, pane.querySelector(`.ox .opt[data-v="${q.answer}"]`)));
+  pane.querySelectorAll('.opts .opt').forEach(b=>b.onclick=()=>judge(+b.dataset.i===q.answerIdx, b, pane.querySelectorAll('.opts .opt')[q.answerIdx]));
+  const inp=$('#ans'); if(inp){ setTimeout(()=>inp.focus({preventScroll:true}),50); $('#sub').onclick=()=>{ if(!inp.value.trim()) return; judge(norm(inp.value)===norm(q.answer)); }; }
+}
+function judge(ok, btn, right){
+  if(Q.answered) return; Q.answered=true;
+  const q=Q.list[Q.i];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  if(btn) btn.classList.add(ok?'ok':'no');
+  if(!ok && right) right.classList.add('ok');
+  const inp=$('#ans'); if(inp){ inp.disabled=true; inp.style.borderColor=ok?'var(--green)':'var(--coral)'; }
+  if(ok) Q.score++; else Q.wrong.push(q);
+  if(Q.opts.onEach) Q.opts.onEach(q,ok);
+  let ansTxt='';
+  if(q.type==='ox') ansTxt=`정답 ${q.answer}`;
+  else if(q.type==='text') ansTxt=`정답 <b>${esc(q.answer)}</b>`;
+  else ansTxt=`정답 ${q.two?'':CIRC[q.answerIdx]} <b>${esc(q.options[q.answerIdx])}</b>`;
+  const lw = q.word && WMAP[q.word] ? `<br><a class="lk" href="javascript:openWord('${esc(q.word)}')">‘${esc(q.word)}’ 낱말 카드 보기</a>`:'';
+  $('#fb').innerHTML = `<div class="fb ${ok?'ok':'no'}">${ok?'<b>맞았어요!</b> ':'<b>아쉬워요.</b> '}${ok?'':ansTxt}${q.extra?`<br>${q.extra}`:''}${lw}</div>
+    <button class="btn ${Q.i===Q.list.length-1?'g':''}" style="margin-top:12px" id="nx">${Q.i===Q.list.length-1?'결과 보기':'다음 →'}</button>`;
+  $('#nx').onclick=()=>{ Q.i++; if(Q.i<Q.list.length){ renderQ(); window.scrollTo({top:0,behavior:'smooth'}); } else finishQuiz(); };
+  setTimeout(()=>{ const nx=$('#nx'); if(nx) nx.focus({preventScroll:true}); },30);
+}
+function ring(score,total){
+  const r=62,c=2*Math.PI*r,p=total?score/total:0;
+  return `<div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#e4ece9" stroke-width="12"/><circle cx="75" cy="75" r="${r}" fill="none" stroke="${p>=.8?'#0fa58b':'#ff7a5c'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p)}" style="transition:stroke-dashoffset 1s"/></svg><b><span>${score}<span style="font-size:18px;color:var(--gray)">/${total}</span></span></b></div>`;
+}
+function finishQuiz(){
+  const {score,list,wrong,opts}=Q;
+  if(opts.onDone) opts.onDone(score,list.length);
+  markStudy(); save();
+  const msg = score===list.length?'완벽해요! 뿌리가 단단히 내렸어요 🌱': score/list.length>=.8?'잘했어요. 틀린 것만 한 번 더 보면 끝!':'괜찮아요. 틀린 낱말을 다시 만나면 오래 남습니다.';
+  $('#pane').innerHTML = `<div class="result">
+    ${ring(score,list.length)}
+    <div style="font-weight:800;font-size:18px">${msg}</div>
+    ${wrong.length?`<div class="wrongs">${wrong.map(q=>`<div><b>${esc(q.title)}</b><br>${q.html.replace(/<div[^>]*>|<\/div>/g,' ')}<br><span class="muted sm">정답:</span> <b style="color:var(--green)">${esc(q.type==='choice'?q.options[q.answerIdx]:q.answer)}</b></div>`).join('')}</div>
+      <button class="btn c" id="rt">틀린 문제만 다시</button>`:''}
+    <div class="row" style="margin-top:10px">${opts.next||''}<button class="btn o" onclick="go('#/')">홈으로</button></div>
+  </div>`;
+  const rt=$('#rt'); if(rt) rt.onclick=()=>runQuiz(shuffle(wrong),{...opts,onDone:null,next:opts.next});
+}
+
+/* ---------- 하루 바로 풀기 ---------- */
+function startDayQuiz(n){
+  const qs=buildDayQuestions(n);
+  runQuiz(qs,{
+    onEach:(q,ok)=>{ const k=`${q.day}-${q.si}-${q.ii}`; if(!ok) S.wrong[k]={t:Date.now()}; },
+    onDone:(score,total)=>{ const prev=S.quiz[n]; if(!prev||score>=prev.score) S.quiz[n]={score,total,at:todayStr()}; S.read[n]=1; },
+    next: n%5===0 ? `<button class="btn g" onclick="go('#/week/${n/5}')">주말 복습 →</button>` : (n<60?`<button class="btn g" onclick="go('#/day/${n+1}/read')">DAY ${pad(n+1)} →</button>`:'')
+  });
+}
+
+/* ---------- 주말: 섞어서 다시 ---------- */
+// 한 주 50낱말로 문항을 새로 만들어 냅니다(풀 때마다 순서와 보기가 바뀝니다).
+function buildWeekend(wn){
+  const pool=WORDS.filter(w=>weekOf(w.day)===wn);
+  const prev=WORDS.filter(w=>weekOf(w.day)===wn-1);
+  const pick=shuffle(pool);
+  const distract=(w,f)=>shuffle(pool.filter(x=>x.w!==w.w)).slice(0,3).map(f);
+  const qs=[];
+  const mk=(w,i)=>{
+    const t=i%4;
+    if(t===0){ const opts=shuffle([w.w,...distract(w,x=>x.w)]); return {type:'choice',title:'뜻 보고 낱말 고르기',desc:'뜻에 맞는 낱말을 고르세요.',html:esc(w.d),options:opts,answerIdx:opts.indexOf(w.w),word:w.w}; }
+    if(t===1) return {type:'text',title:'영어 보고 우리말 쓰기',desc:'짝을 이루는 개념어를 첫소리에 맞춰 쓰세요.',html:`<span class="w" style="letter-spacing:.04em">${esc(w.en)}</span>`,initials:initials(w.w),answer:w.w,word:w.w};
+    if(t===2){ const opts=shuffle([w.w,...distract(w,x=>x.w)]); return {type:'choice',title:'글자 셈 보고 낱말 고르기',desc:'한자 풀이를 더하면 어떤 낱말이 될까요?',html:`<div class="formula" style="font-weight:500">${w.f.map(([h,m],i)=>`${i?'<span class="op">+</span>':''}<span class="fk"><span class="hj">${esc(h)}</span><span>${esc(m)}</span></span>`).join('')}<span class="op">=</span><span class="gl">${esc(w.g)}</span></div>`,options:opts,answerIdx:opts.indexOf(w.w),word:w.w}; }
+    const e=w.ex[Math.floor(Math.random()*w.ex.length)];
+    const opts=shuffle([w.w,...distract(w,x=>x.w)]);
+    return {type:'choice',title:'빈칸 채우기',desc:'문장에 들어갈 낱말을 고르세요.',html:e.p.map(([s,h])=>h?'<span class="blank">?</span>':esc(s)).join(''),options:opts,answerIdx:opts.indexOf(w.w),word:w.w};
+  };
+  pick.slice(0,20).forEach((w,i)=>qs.push(mk(w,i)));
+  shuffle(prev).slice(0,5).forEach(w=>qs.push({type:'text',title:'지난주에서 다시',desc:`DAY ${pad(w.day)} · 뜻을 보고 쓰세요.`,html:esc(w.d),initials:initials(w.w),answer:w.w,word:w.w}));
+  return qs;
+}
+function weekendView(wn){
+  const W=B.weeks[wn-1]; if(!W) return go('#/');
+  const ws=WORDS.filter(w=>weekOf(w.day)===wn);
+  app.innerHTML = `
+  <div class="top"><button class="back" onclick="go('#/')">←</button><div class="tt">${wn}주차 주말 복습</div></div>
+  <div class="dhead"><span class="pill c">WEEK ${pad(wn)} · 주말</span><div class="no" style="font-size:30px;margin-top:10px">이번 주 50낱말,<br>섞어서 다시</div><div class="chp">${esc(W.title)}</div></div>
+  <div id="pane">
+    <div class="qcard"><p style="margin:0 0 10px">DAY ${pad(wn*5-4)}~${pad(wn*5)}의 낱말 50개 가운데 20문항, ${wn>1?'지난주 낱말 5문항을 더해 ':''}모두 ${wn>1?25:20}문항입니다. 풀 때마다 문항이 새로 섞입니다.</p>
+      <div class="chips">${ws.map(w=>`<span class="chip" onclick="openWord('${esc(w.w)}')" style="cursor:pointer">${esc(w.w)}</span>`).join('')}</div>
+      <button class="btn c" id="go">시작하기 · 약 20분</button></div>
+  </div>${nav('')}`;
+  $('#go').onclick=()=>runQuiz(buildWeekend(wn),{
+    onEach:(q,ok)=>{ if(!ok) S.wrong['w:'+q.word]={t:Date.now()}; },
+    onDone:(score,total)=>{ const p=S.weekend[wn]; if(!p||score>=p.score) S.weekend[wn]={score,total,at:todayStr()}; },
+    next: wn<12?`<button class="btn g" onclick="go('#/day/${wn*5+1}/read')">DAY ${pad(wn*5+1)} →</button>`:''
+  });
+}
+
+/* ---------- 오답 노트 ---------- */
+function wrongQuestions(){
+  const out=[];
+  Object.keys(S.wrong).sort((a,b)=>S.wrong[b].t-S.wrong[a].t).forEach(k=>{
+    if(k.startsWith('w:')){ const w=WMAP[k.slice(2)]; if(w) out.push({key:k,type:'text',title:'오답 다시 · 뜻 보고 쓰기',desc:`DAY ${pad(w.day)}`,html:esc(w.d),initials:initials(w.w),answer:w.w,word:w.w}); }
+    else { const [d,si,ii]=k.split('-').map(Number); const q=buildDayQuestions(d).find(x=>x.si===si&&x.ii===ii); if(q){ q.key=k; q.desc=`DAY ${pad(d)} · ${q.desc}`; out.push(q);} }
+  });
+  return out;
+}
+function notesView(){
+  const qs=wrongQuestions();
+  app.innerHTML = `<div class="top"><div class="tt" style="font-size:20px">오답 노트</div></div>
+  <div id="pane">${qs.length?`
+    <p class="sm muted" style="margin-top:0">틀린 문항이 모여 있습니다. 다시 풀어 맞히면 노트에서 지워집니다.</p>
+    <button class="btn c" id="rv" style="margin-bottom:14px">오답 ${qs.length}문항 다시 풀기</button>
+    ${qs.map(q=>`<div class="li" style="display:block"><div class="sm" style="color:var(--coral);font-weight:700">${esc(q.desc.split(' · ')[0])} · ${esc(q.title)}</div><div style="font-size:14px;margin-top:2px">${q.html.replace(/<div[^>]*>|<\/div>|<br>/g,' ')}</div><div class="sm" style="margin-top:4px">정답 <b style="color:var(--green)">${esc(q.type==='choice'?q.options[q.answerIdx]:q.answer)}</b>${q.word&&WMAP[q.word]?` · <a href="javascript:openWord('${esc(q.word)}')" style="color:var(--gray)">카드 보기</a>`:''}</div></div>`).join('')}`
+  :`<div class="empty"><div class="e">🌱</div><p>오답 노트가 비어 있어요.<br>바로 풀기에서 틀린 문항이 여기에 모입니다.</p></div>`}</div>${nav('notes')}`;
+  const rv=$('#rv'); if(rv) rv.onclick=()=>runQuiz(shuffle(qs),{
+    onEach:(q,ok)=>{ if(ok) delete S.wrong[q.key]; save(); },
+    next:`<button class="btn g" onclick="notesView()">노트 보기</button>`
+  });
+}
+
+/* ---------- 찾아보기 ---------- */
+function searchView(){
+  app.innerHTML = `<div class="top"><div class="tt" style="font-size:20px">찾아보기 <span class="sm muted">600낱말</span></div></div>
+  <div class="search"><span>⌕</span><input id="q" placeholder="낱말 · 한자 · 영어 · 뜻으로 찾기 (예: 因, cause)"></div>
+  <div id="res"></div>${nav('search')}`;
+  const draw=()=>{
+    const v=$('#q').value.trim().toLowerCase();
+    const list=v?WORDS.filter(w=>w.w.includes(v)||w.h.includes(v)||w.en.toLowerCase().includes(v)||w.d.includes(v)||w.rt.some(r=>r[0]===v)):WORDS.filter(w=>S.quiz[w.day]||S.read[w.day]);
+    $('#res').innerHTML = (!v?`<p class="sm muted">${list.length?'지금까지 만난 낱말입니다. 검색하면 600낱말 전체에서 찾습니다.':'검색어를 넣으면 600낱말 전체에서 찾습니다. 한자 한 글자(예: 因)로 같은 뿌리 낱말도 모을 수 있어요.'}</p>`:`<p class="sm muted">${list.length}개</p>`)+
+      list.slice(0,120).map(w=>`<button class="li" onclick="openWord('${esc(w.w)}')"><span class="a">${esc(w.w)}<span class="hj">${esc(w.h)}</span></span><span class="b">${esc(w.d)}</span><span class="c">DAY ${pad(w.day)}</span></button>`).join('');
+  };
+  $('#q').oninput=draw; draw();
+}
+
+/* ---------- 내 기록 관리 ---------- */
+window.settings=function(){
+  const el=document.createElement('div'); el.className='sheet';
+  el.innerHTML=`<div class="in"><div class="grab"></div><h3 style="margin:4px 0">내 기록 관리</h3>
+    <div class="field"><label>이름(학번)</label><input id="snm" value="${esc(S.name)}"></div>
+    <button class="btn o" id="sv">이름 저장</button>
+    <div class="field"><label>기록 옮기기 — 다른 기기에서 이어 하려면 이 코드를 복사해 붙여 넣으세요</label><textarea id="code">${btoa(unescape(encodeURIComponent(JSON.stringify(S))))}</textarea></div>
+    <div class="row"><button class="btn o" id="cp">코드 복사</button><button class="btn" id="im">코드 불러오기</button></div>
+    <div style="margin-top:18px"><button class="btn c" id="rs">처음부터 다시 (기록 모두 지우기)</button></div>
+    <div style="margin-top:10px"><button class="btn o" id="cl">닫기</button></div></div>`;
+  document.body.appendChild(el);
+  el.onclick=e=>{ if(e.target===el||e.target.id==='cl') el.remove(); };
+  el.querySelector('#sv').onclick=()=>{ S.name=el.querySelector('#snm').value.trim(); save(); el.remove(); route(); toast('저장했어요'); };
+  el.querySelector('#cp').onclick=()=>{ const t=el.querySelector('#code'); t.select(); (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('복사했어요')).catch(()=>{document.execCommand('copy');toast('복사했어요');}); };
+  el.querySelector('#im').onclick=()=>{ try{ const o=JSON.parse(decodeURIComponent(escape(atob(el.querySelector('#code').value.trim())))); if(!o.quiz) throw 0; S=Object.assign(load(),o); save(); el.remove(); route(); toast('기록을 불러왔어요'); }catch(e){ toast('코드가 올바르지 않아요'); } };
+  el.querySelector('#rs').onclick=()=>{ if(confirm('모든 학습 기록을 지울까요? 되돌릴 수 없습니다.')){ localStorage.removeItem(KEY); S=load(); el.remove(); route(); } };
+};
+
+window.go=go; window.notesView=notesView;
+route();
+</script>
+</body>
+</html>
